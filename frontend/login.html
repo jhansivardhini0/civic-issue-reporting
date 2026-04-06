@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2 id="loginTitle">Login</h2>
+
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <p id="loginError" style="color:red; margin-top:10px;"></p>
+
+<p style="margin-top:10px;">
+  <a href="forgot.html">Forgot Password?</a>
+</p>
+
+  <button class="primary" onclick="login()">Login</button>
+
+  <p>
+    New user?
+    <a href="register.html">Register here</a>
+  </p>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

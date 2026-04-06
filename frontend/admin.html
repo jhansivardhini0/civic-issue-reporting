@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | CivicReport</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<!-- HEADER -->
+<header class="admin-header">
+  <h2>🛠 Admin Dashboard</h2>
+  <button class="logout-btn" onclick="confirmLogout()">Logout</button>
+</header>
+
+<!-- ANALYTICS -->
+<section class="analytics">
+  <div class="stat-card">
+    <h3 id="totalCount">0</h3>
+    <p>Total Issues</p>
+  </div>
+  <div class="stat-card">
+    <h3 id="reportedCount">0</h3>
+    <p>Reported</p>
+  </div>
+  <div class="stat-card">
+    <h3 id="progressCount">0</h3>
+    <p>In Progress</p>
+  </div>
+  <div class="stat-card">
+    <h3 id="fixedCount">0</h3>
+    <p>Fixed</p>
+  </div>
+</section>
+<!-- PROFILE -->
+<section class="profile-card" style="margin: 20px 40px">
+  <h3>👨‍💼 Admin Profile</h3>
+  <div class="profile-item">Name: <span id="aName"></span></div>
+  <div class="profile-item">Email: <span id="aEmail"></span></div>
+  <div id="aRole" class="role-badge"></div>
+</section>
+
+<!-- CHART -->
+<section class="chart-section">
+  <canvas id="statusChart"></canvas>
+</section>
+
+<!-- ISSUES -->
+<div class="admin-container">
+  <h3 class="section-title">Reported Civic Issues</h3>
+  <div id="issuesByCategory"></div>
+</div>
+<div id="mapModal" class="map-modal">
+  <div class="map-content">
+    <span onclick="closeMap()" class="close-map">✖</span>
+    <div id="hotspotMap"></div>
+  </div>
+</div>
+<script src="js/admin.js"></script>
+</body>
+</html>

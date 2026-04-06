@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reset Password</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Reset Password</h2>
+
+  <input id="email" type="email" placeholder="Registered Email">
+  <input id="newPassword" type="password" placeholder="New Password">
+
+  <button class="primary" onclick="resetPassword()">Reset Password</button>
+
+  <p id="resetMsg" style="margin-top:10px;"></p>
+</div>
+
+<script>
+async function resetPassword() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("newPassword").value;
+
+  const res = await fetch("http://localhost:5000/api/auth/forgot", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json();
+
+  if (res.ok) {
+    document.getElementById("resetMsg").innerText =
+      "Password updated successfully. Please login.";
+  } else {
+    document.getElementById("resetMsg").innerText = data.message;
+  }
+}
+</script>
+
+</body>
+</html>

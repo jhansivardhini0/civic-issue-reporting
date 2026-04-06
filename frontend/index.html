@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CivicReport</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h2>CivicReport</h2>
+  <div>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="badge">Civic Issue Platform</span>
+    <h1>
+      Report Local Issues,<br>
+      <span>Build Better Communities</span>
+    </h1>
+    <p>
+      A citizen-powered platform to report and track civic issues like
+      broken streetlights, road damage, and garbage overflow.
+    </p>
+
+    <!-- 👇 MAIN CHOICE BUTTONS -->
+    <div class="choice-buttons">
+      <button class="primary" onclick="goCitizen()">
+        🚩 Report an Issue
+      </button>
+      <button class="secondary" onclick="goAdmin()">
+        🛠 Solve an Issue
+      </button>
+    </div>
+  </div>
+</section>
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <h2>About CivicReport</h2>
+  <p class="about-subtitle">
+    Empowering citizens and authorities to build smarter, safer communities.
+  </p>
+
+  <div class="about-content">
+    <div class="about-text">
+      <h3>Why CivicReport?</h3>
+      <p>
+        CivicReport is a citizen-driven digital platform designed to simplify
+        the reporting and resolution of local civic issues such as road damage,
+        broken streetlights, water leakage, and garbage overflow.
+      </p>
+
+      <p>
+        By combining real-time location tracking, image-based reporting, and
+        transparent status updates, CivicReport bridges the gap between citizens
+        and authorities to ensure faster and more accountable governance.
+      </p>
+
+      <p>
+        Our goal is to promote transparency, efficiency, and community
+        participation in solving everyday civic problems.
+      </p>
+    </div>
+
+    <div class="about-images">
+      <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994" alt="Smart City">
+      <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231" alt="City Infrastructure">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+  <h2>Contact Us</h2>
+  <p class="contact-subtitle">
+    Have questions or suggestions? Reach out to us anytime.
+  </p>
+
+  <div class="contact-card">
+    <p><strong>Email:</strong> <a href="mailto:jhansivardhini0@gmail.com">jhansivardhini0@gmail.com</a></p>
+    <p><strong>Phone:</strong> <a href="tel:9502456641">+91 9502456641</a></p>
+  </div>
+</section>
+
+
+<script>
+function goCitizen() {
+  // Save intent
+  localStorage.setItem("loginType", "citizen");
+  window.location.href = "login.html";
+}
+
+function goAdmin() {
+  localStorage.setItem("loginType", "admin");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

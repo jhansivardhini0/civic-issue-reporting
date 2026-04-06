@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Citizen Dashboard</title>
+  <link rel="stylesheet" href="css/citizen.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="top-left">
+    <h2>👤 Citizen Dashboard</h2>
+    <span class="location">📍 Hyderabad</span>
+  </div>
+
+  <div class="top-right">
+    <span id="userName"></span>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+  </div>
+</header>
+
+<div class="main-container">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- PROFILE CARD -->
+<div class="card profile-card">
+  <h3>My Profile</h3>
+
+  <div class="profile-info">
+    <!-- Profile Image -->
+    <img id="profileImage" class="avatar">
+
+    <!-- User Info -->
+    <h4 id="profileName"></h4>
+    <p id="profileEmail"></p>
+
+    <!-- Edit Button -->
+    <button onclick="openEdit()" class="edit-btn">
+      Edit Profile
+    </button>
+  </div>
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <h3>Edit Profile</h3>
+
+    <input id="editName" placeholder="Full Name">
+
+    <select id="editGender">
+      <option value="female">Female</option>
+      <option value="male">Male</option>
+    </select>
+
+    <input type="file" id="editImage">
+
+    <div class="modal-actions">
+      <button onclick="saveProfile()" class="save-btn">Save</button>
+      <button onclick="closeEdit()" class="cancel-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+    <!-- QUICK ACTIONS -->
+    <div class="card">
+      <h3>Quick Actions</h3>
+      <button class="action-btn">My Issues</button>
+      <button class="action-btn">Map View</button>
+    </div>
+
+  </div>
+
+  <!-- CENTER REPORT SECTION -->
+  <div class="center">
+
+    <div class="card report-card">
+      <h3>🚩 Report a Civic Issue</h3>
+
+      <input id="title" placeholder="Issue Title (e.g. Garbage Overflow)">
+      
+      <select id="category">
+        <option>Garbage</option>
+        <option>Road</option>
+        <option>Water</option>
+        <option>Streetlight</option>
+      </select>
+
+      <button onclick="useLocation()" class="location-btn">📍 Use My Location</button>
+
+      <div id="mapPreview" class="map-preview">
+        Location will appear here
+      </div>
+
+      <textarea id="description" placeholder="Description"></textarea>
+
+      <input type="file" id="image">
+
+      
+
+      <button onclick="reportIssue()" class="submit-btn">
+        Submit Issue
+      </button>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE ISSUES -->
+  <div class="right">
+
+    <div class="card">
+      <h3>My Reported Issues</h3>
+      <div id="issuesList"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="js/citizen.js"></script>
+</body>
+</html>

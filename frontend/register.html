@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | CivicReport</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container register-container">
+  <h2 id="regTitle">Register</h2>
+
+  <input id="name" type="text" placeholder="Full Name">
+  <input id="email" type="email" placeholder="Email Address">
+
+  <!-- PASSWORD -->
+  <input
+    id="password"
+    type="password"
+    placeholder="Password"
+    oninput="checkStrength()"
+  >
+
+  <!-- PASSWORD STRENGTH BAR -->
+  <div class="strength-wrapper">
+    <div id="strength-bar"></div>
+  </div>
+  <p id="strength-text"></p>
+
+  <!-- EMPLOYEE ID (ADMIN ONLY) -->
+  <input id="empId" placeholder="Employee ID" style="display:none">
+
+  <button class="primary" onclick="register()">Create Account</button>
+
+  <p class="form-footer">
+    Already have an account?
+    <a href="login.html">Login here</a>
+  </p>
+</div>
+
+<script>
+/* ===== ROLE BASED UI ===== */
+const loginType = localStorage.getItem("loginType");
+
+if (loginType === "admin") {
+  document.getElementById("empId").style.display = "block";
+  document.getElementById("regTitle").innerText = "Officer Registration";
+} else {
+  document.getElementById("regTitle").innerText = "Citizen Registration";
+}
+
+/* ===== PASSWORD STRENGTH CHECK ===== */
+function checkStrength() {
+  const password = document.getElementById("password").value;
+  const bar = document.getElementById("strength-bar");
+  const text = document.getElementById("strength-text");
+
+  let strength = 0;
+
+  if (password.length >= 6) strength++;
+  if (/[A-Z]/.test(password)) strength++;
+  if (/[0-9]/.test(password)) strength++;
+  if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+  if (strength <= 1) {
+    bar.style.width = "25%";
+    bar.className = "weak";
+    text.textContent = "Weak password";
+    text.style.color = "#dc2626";
+  } 
+  else if (strength === 2 || strength === 3) {
+    bar.style.width = "60%";
+    bar.className = "medium";
+    text.textContent = "Medium strength password";
+    text.style.color = "#f59e0b";
+  } 
+  else {
+    bar.style.width = "100%";
+    bar.className = "strong";
+    text.textContent = "Strong password";
+    text.style.color = "#16a34a";
+  }
+}
+
+/* ===== REGISTER FUNCTION ===== */
+async function register() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const empId = document.getElementById("empId").value.trim();
+
+  if (!name || !email || !password) {
+    alert("Please fill all required fields");
+    return;
+  }
+
+  if (password.length < 6) {
+    alert("Password must be at least 6 characters long");
+    return;
+  }
+
+  const role = loginType === "admin" ? "admin" : "user";
+
+  if (role === "admin" && !empId) {
+    alert("Employee ID is required for officers");
+    return;
+  }
+
+  const response = await fetch("http://localhost:5000/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name,
+      email,
+      password,
+      role
+    })
+  });
+
+  const data = await response.json();
+
+  if (response.ok) {
+    alert("Registration successful. Please login.");
+    window.location.href = "login.html";
+  } else {
+    alert(data.message || "Registration failed");
+  }
+}
+</script>
+
+</body>
+</html>
